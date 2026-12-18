@@ -612,7 +612,7 @@ html{scroll-behavior:smooth}
 <section class="alt" id="contact">
   <div class="wrap contact">
     <div>
-      <div class="head" style="margin-bottom:0"><h2>Let’s talk about <em>your project</em></h2><p>Submit the form to send an enquiry through this website, or message me directly on WhatsApp.</p></div>
+      <div class="head" style="margin-bottom:0"><h2>Let’s talk about <em>your project</em></h2><p>Submit the form to send an enquiry by email, or message me directly on WhatsApp.</p></div>
       <ul>
         <li><span><a href="https://wa.me/9779768337678" target="_blank" rel="noopener">Chat on WhatsApp: +977-9768337678</a></span></li>
         <li><span class="ico"><svg class="i"><use href="#phone"/></svg></span><span><a id="call-link" href="tel:+9779740555765">Call: +977-9740555765</a></span></li>
@@ -620,10 +620,10 @@ html{scroll-behavior:smooth}
         <li><span class="ico"><svg class="i"><use href="#pin"/></svg></span><span>Nepal</span></li>
       </ul>
     </div>
-    <form id="form" name="contact" method="POST" action="/?submitted=true" data-netlify="true" netlify-honeypot="bot-field" accept-charset="UTF-8">
-      <input type="hidden" name="form-name" value="contact">
-      <p class="hidden" style="display:none"><label>Leave this field empty: <input name="bot-field"></label></p>
-      <input type="hidden" name="subject" value="New portfolio enquiry — %{siteName}" data-remove-prefix>
+    <form id="form" name="contact" method="POST" action="https://formsubmit.co/beesladhikari3@gmail.com" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="New portfolio enquiry — Bishal Adhikari">
+      <input type="hidden" name="_next" value="https://adhikari-bishal.com.np/?submitted=true">
+      <input type="hidden" name="_template" value="table">
       <div class="two">
         <div><label for="n">Your name</label><input id="n" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required></div>
         <div><label for="p">Your email (optional)</label><input id="p" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></div>
@@ -631,7 +631,7 @@ html{scroll-behavior:smooth}
       <div><label for="visitor-phone">Phone (optional)</label><input id="visitor-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Your contact number"></div>
       <div><label for="m">How can I help?</label><textarea id="m" name="message" minlength="5" maxlength="5000" placeholder="Tell me what you need and when." required></textarea></div>
       <div class="btnrow"><button class="btn solid" type="submit" id="send-form">Submit enquiry</button><button class="btn" type="button" id="send-wa">Send on WhatsApp</button></div>
-      <p id="note" role="status">Submit the form to send an enquiry, or use WhatsApp to message directly.</p>
+      <p id="note" role="status">Submit the form to send an enquiry by email, or use WhatsApp to message directly.</p>
     </form>
   </div>
 </section>
@@ -777,8 +777,8 @@ document.getElementById("yr").textContent = new Date().getFullYear();
   });
 })();
 
-/* Standalone Netlify contact form: native POST preserves Netlify's form detection.
-   A successful submission returns to this same index.html with ?submitted=true. */
+/* Contact form uses FormSubmit, so it works on static hosting (including Vercel/Netlify).
+   FormSubmit redirects to this page after the message is accepted. */
 (function () {
   var form = document.getElementById("form");
   var note = document.getElementById("note");
